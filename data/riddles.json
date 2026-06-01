@@ -1,0 +1,402 @@
+[
+  {
+    "question": "Tengo ciudades, pero no casas. Tengo montañas, pero no árboles. Tengo agua, pero no peces. Tengo carreteras, pero no autos. ¿Qué soy?",
+    "answer": "mapa",
+    "options": ["mapa", "globo", "pintura", "libro"],
+    "hint": "La usas para encontrar el camino",
+    "difficulty": "medium",
+    "points": 20
+  },
+  {
+    "question": "Cuanto más me secas, más mojado me quedo. ¿Qué soy?",
+    "answer": "toalla",
+    "options": ["toalla", "esponja", "papel", "trapo"],
+    "hint": "La usas después de bañarte",
+    "difficulty": "easy",
+    "points": 10
+  },
+  {
+    "question": "Tengo agujas pero no coso. Tengo números pero no cuento. ¿Qué soy?",
+    "answer": "reloj",
+    "options": ["reloj", "brújula", "radio", "báscula"],
+    "hint": "Te dice la hora",
+    "difficulty": "easy",
+    "points": 10
+  },
+  {
+    "question": "Soy alto cuando joven y bajo cuando viejo. ¿Qué soy?",
+    "answer": "vela",
+    "options": ["vela", "lápiz", "árbol", "humano"],
+    "hint": "Da luz pero se consume",
+    "difficulty": "easy",
+    "points": 10
+  },
+  {
+    "question": "Tengo dientes pero no puedo morder. ¿Qué soy?",
+    "answer": "peine",
+    "options": ["peine", "sierra", "engranaje", "cremallera"],
+    "hint": "Lo usas para el cabello",
+    "difficulty": "easy",
+    "points": 10
+  },
+  {
+    "question": "Cuantos más me quitas, más grande soy. ¿Qué soy?",
+    "answer": "hoyo",
+    "options": ["hoyo", "deuda", "hambre", "silencio"],
+    "hint": "Piensa en la tierra",
+    "difficulty": "medium",
+    "points": 20
+  },
+  {
+    "question": "Tengo ojos pero no veo. Tengo boca pero no hablo. ¿Qué soy?",
+    "answer": "papa",
+    "options": ["papa", "estatua", "muñeca", "aguja"],
+    "hint": "Es una verdura",
+    "difficulty": "medium",
+    "points": 20
+  },
+  {
+    "question": "Vuelo sin alas, lloro sin ojos. Donde voy es oscuro y donde vine es claro. ¿Qué soy?",
+    "answer": "nube",
+    "options": ["nube", "viento", "murciélago", "humo"],
+    "hint": "Está en el cielo",
+    "difficulty": "hard",
+    "points": 30
+  },
+  {
+    "question": "Sin pies corro, sin boca muerdo. Tengo cola y no soy animal. ¿Qué soy?",
+    "answer": "rio",
+    "options": ["rio", "viento", "cometa", "tren"],
+    "hint": "Tiene agua y fluye",
+    "difficulty": "hard",
+    "points": 30
+  },
+  {
+    "question": "Tengo cabeza y no pienso. Tengo cola y no me muevo. ¿Qué soy?",
+    "answer": "moneda",
+    "options": ["moneda", "cometa", "alfiler", "serpiente"],
+    "hint": "Se usa para comprar cosas",
+    "difficulty": "medium",
+    "points": 20
+  },
+  {
+    "question": "Soy redondo como la luna, sirvo de día como de noche. Sin mí no podrías ver cuando no hay luz. ¿Qué soy?",
+    "answer": "lampara",
+    "options": ["lampara", "espejo", "sol", "fuego"],
+    "hint": "La enchufas para iluminar",
+    "difficulty": "easy",
+    "points": 10
+  },
+  {
+    "question": "Tengo hojas pero no soy árbol. Tengo lomo pero no soy animal. ¿Qué soy?",
+    "answer": "libro",
+    "options": ["libro", "cuaderno", "revista", "diccionario"],
+    "hint": "Te ayuda a aprender y soñar",
+    "difficulty": "easy",
+    "points": 10
+  },
+  {
+    "question": "De día me visto de azul, de noche me visto de negro. ¿Qué soy?",
+    "answer": "cielo",
+    "options": ["cielo", "mar", "sombra", "cuervo"],
+    "hint": "Mira hacia arriba",
+    "difficulty": "easy",
+    "points": 10
+  },
+  {
+    "question": "Tengo patas pero no camino. Tengo tapa pero no soy caja. Cuatro personas pueden sentarse en mí. ¿Qué soy?",
+    "answer": "mesa",
+    "options": ["mesa", "silla", "cama", "banco"],
+    "hint": "Está en el comedor",
+    "difficulty": "easy",
+    "points": 10
+  },
+  {
+    "question": "Soy una casa sin puerta ni ventana. Cuando quieres entrar debes romperme. ¿Qué soy?",
+    "answer": "huevo",
+    "options": ["huevo", "nuez", "coco", "piñata"],
+    "hint": "Las gallinas lo ponen",
+    "difficulty": "medium",
+    "points": 20
+  },
+  {
+    "question": "Todo el mundo me pisa pero nadie me maltrata. ¿Qué soy?",
+    "answer": "suelo",
+    "options": ["suelo", "zapato", "alfombra", "camino"],
+    "hint": "Está debajo de tus pies",
+    "difficulty": "medium",
+    "points": 20
+  },
+  {
+    "question": "Soy blanca en el invierno y verde en el verano. Nunca me muevo aunque el viento sople. ¿Qué soy?",
+    "answer": "montana",
+    "options": ["montana", "árbol", "nube", "nieve"],
+    "hint": "Es muy alta y tiene nieve",
+    "difficulty": "medium",
+    "points": 20
+  },
+  {
+    "question": "Tengo un cuello pero no tengo cabeza. Tengo un cuerpo pero no tengo piernas. ¿Qué soy?",
+    "answer": "botella",
+    "options": ["botella", "jarra", "vaso", "camisa"],
+    "hint": "Contiene líquidos",
+    "difficulty": "medium",
+    "points": 20
+  },
+  {
+    "question": "Nací en el bosque y en el mar me perdí. Llevo gente en mi barriga sin haberla comido. ¿Qué soy?",
+    "answer": "barco",
+    "options": ["barco", "submarino", "ballena", "avión"],
+    "hint": "Navega en el agua",
+    "difficulty": "hard",
+    "points": 30
+  },
+  {
+    "question": "Tengo manos pero no puedo aplaudir. Tengo cara pero no puedo sonreír. ¿Qué soy?",
+    "answer": "reloj",
+    "options": ["reloj", "muñeco", "estatua", "retrato"],
+    "hint": "Lo usas para saber qué hora es",
+    "difficulty": "hard",
+    "points": 30
+  },
+  {
+    "question": "Blanca por dentro, verde por fuera. Si quieres que te lo diga, espera. ¿Qué soy?",
+    "answer": "pera",
+    "options": ["pera", "manzana", "sandía", "uva"],
+    "hint": "Es una fruta dulce",
+    "difficulty": "easy",
+    "points": 10
+  },
+  {
+    "question": "Oro parece, plata no es. Quien no lo adivine, bien tonto es. ¿Qué soy?",
+    "answer": "platano",
+    "options": ["platano", "limón", "naranja", "piña"],
+    "hint": "Es amarillo y lo comen los monos",
+    "difficulty": "easy",
+    "points": 10
+  },
+  {
+    "question": "Agua pasa por mi casa, cate de mi corazón. ¿Qué soy?",
+    "answer": "aguacate",
+    "options": ["aguacate", "tomate", "cebolla", "lechuga"],
+    "hint": "Tiene un hueso grande en el centro",
+    "difficulty": "medium",
+    "points": 20
+  },
+  {
+    "question": "Todos me quieren para descansar, ¡si ya te lo he dicho! no lo pienses más. ¿Qué soy?",
+    "answer": "silla",
+    "options": ["silla", "cama", "sofá", "almohada"],
+    "hint": "Te sientas en ella",
+    "difficulty": "easy",
+    "points": 10
+  },
+  {
+    "question": "Llevo mi casa a cuestas, camino sin tener patas, por donde mi cuerpo pasa, queda un hilillo de plata. ¿Qué soy?",
+    "answer": "caracol",
+    "options": ["caracol", "tortuga", "serpiente", "gusano"],
+    "hint": "Es lento y deja rastro",
+    "difficulty": "medium",
+    "points": 20
+  },
+  {
+    "question": "Tiene ojos y no ve, tiene agua y no la bebe, tiene carne y no la come, tiene barba y no es un hombre. ¿Qué soy?",
+    "answer": "coco",
+    "options": ["coco", "pescado", "nuez", "castaña"],
+    "hint": "Es peludo y da agua dulce",
+    "difficulty": "hard",
+    "points": 30
+  },
+  {
+    "question": "Aunque no soy florista, trabajo con flores; y por más que me resista, el hombre goza de mis labores. ¿Qué soy?",
+    "answer": "abeja",
+    "options": ["abeja", "mariposa", "jardinero", "colibrí"],
+    "hint": "Hace miel",
+    "difficulty": "medium",
+    "points": 20
+  },
+  {
+    "question": "En alto vive, en alto mora, en alto teje, la tejedora. ¿Qué soy?",
+    "answer": "arana",
+    "options": ["arana", "pájaro", "nube", "estrella"],
+    "hint": "Hace telas para atrapar bichos",
+    "difficulty": "easy",
+    "points": 10
+  },
+  {
+    "question": "Canto en la orilla, vivo en el agua, no soy pescado, ni soy cigarra. ¿Qué soy?",
+    "answer": "rana",
+    "options": ["rana", "sapo", "pato", "cocodrilo"],
+    "hint": "Salta y hace croac",
+    "difficulty": "easy",
+    "points": 10
+  },
+  {
+    "question": "Zapatos de goma, ojos de cristal, con una manguera lo apagarás. ¿Qué soy?",
+    "answer": "coche",
+    "options": ["coche", "bombero", "muñeco", "robot"],
+    "hint": "Tiene cuatro ruedas",
+    "difficulty": "hard",
+    "points": 30
+  },
+  {
+    "question": "Choco entre dos paredes, late mi corazón. Quien no sepa mi nombre, es un cabezón. ¿Qué soy?",
+    "answer": "chocolate",
+    "options": ["chocolate", "reloj", "tambor", "pelota"],
+    "hint": "Es dulce y oscuro",
+    "difficulty": "medium",
+    "points": 20
+  },
+  {
+    "question": "Tengo teclas pero no soy un piano. Tengo pantalla pero no soy la televisión. ¿Qué soy?",
+    "answer": "computadora",
+    "options": ["computadora", "teléfono", "calculadora", "máquina de escribir"],
+    "hint": "La usas para navegar en internet",
+    "difficulty": "easy",
+    "points": 10
+  },
+  {
+    "question": "Soy chiquito como un ratón, pero cuido la casa como un león. ¿Qué soy?",
+    "answer": "candado",
+    "options": ["candado", "llave", "perro", "gato"],
+    "hint": "Sirve para cerrar puertas con cadena",
+    "difficulty": "medium",
+    "points": 20
+  },
+  {
+    "question": "Si me nombras, desaparezco. ¿Qué soy?",
+    "answer": "silencio",
+    "options": ["silencio", "secreto", "oscuridad", "eco"],
+    "hint": "Es la ausencia de ruido",
+    "difficulty": "hard",
+    "points": 30
+  },
+  {
+    "question": "Tiene cuatro letras, comienza con C y termina con A, y a la gente le gusta montarla. ¿Qué es?",
+    "answer": "cama",
+    "options": ["cama", "cara", "copa", "capa"],
+    "hint": "Para dormir",
+    "difficulty": "medium",
+    "points": 20
+  },
+  {
+    "question": "Entra seco y oliendo bien, sale mojado y oliendo a lo que comiste. ¿Qué es?",
+    "answer": "cepillo de dientes",
+    "options": ["cepillo de dientes", "cubierto", "plato", "vaso"],
+    "hint": "Lo usas para tu higiene bucal",
+    "difficulty": "hard",
+    "points": 30
+  },
+  {
+    "question": "Soy un pájaro pero no puedo volar. Vivo en el hielo y me gusta bucear. ¿Qué soy?",
+    "answer": "pinguino",
+    "options": ["pinguino", "avestruz", "foca", "morsa"],
+    "hint": "Es blanco y negro",
+    "difficulty": "easy",
+    "points": 10
+  },
+  {
+    "question": "Doy vueltas y no soy un carrusel, tengo frío y no tengo piel. ¿Qué soy?",
+    "answer": "ventilador",
+    "options": ["ventilador", "lavadora", "heladera", "rueda"],
+    "hint": "Te refresca en verano",
+    "difficulty": "medium",
+    "points": 20
+  },
+  {
+    "question": "Te la digo, te la digo, te la vuelvo a repetir, te la digo veinte veces y no la sabes decir. ¿Qué es?",
+    "answer": "tela",
+    "options": ["tela", "palabra", "mentira", "canción"],
+    "hint": "Sirve para hacer ropa",
+    "difficulty": "medium",
+    "points": 20
+  },
+  {
+    "question": "Soy un cajita chiquita, blanca como la cal, todos la saben abrir, nadie la sabe cerrar. ¿Qué es?",
+    "answer": "huevo",
+    "options": ["huevo", "sobre", "libro", "regalo"],
+    "hint": "Tiene yema y clara",
+    "difficulty": "hard",
+    "points": 30
+  },
+  {
+    "question": "Tiene corona pero no es rey, tiene escamas pero no es pez. ¿Qué es?",
+    "answer": "pina",
+    "options": ["pina", "sirena", "cebolla", "dragón"],
+    "hint": "Fruta tropical",
+    "difficulty": "easy",
+    "points": 10
+  },
+  {
+    "question": "Salgo todas las mañanas, por la tarde me escondo, doy siempre luz y calor, y soy redondo, redondo. ¿Qué soy?",
+    "answer": "sol",
+    "options": ["sol", "luna", "faro", "girasol"],
+    "hint": "Está en el centro del sistema solar",
+    "difficulty": "easy",
+    "points": 10
+  },
+  {
+    "question": "Siempre estoy en el suelo, y nunca me ensucio. ¿Qué soy?",
+    "answer": "sombra",
+    "options": ["sombra", "luz", "viento", "reflejo"],
+    "hint": "Se proyecta cuando hay luz",
+    "difficulty": "hard",
+    "points": 30
+  },
+  {
+    "question": "¿Qué cosa es que cuanto más le quitas más grande es?",
+    "answer": "agujero",
+    "options": ["agujero", "problema", "tiempo", "hambre"],
+    "hint": "Sinónimo de hoyo",
+    "difficulty": "medium",
+    "points": 20
+  },
+  {
+    "question": "Poco a poco se gasta, y al final no queda nada. Da luz sin tener fuego, y en la oscuridad te llama. ¿Qué es?",
+    "answer": "pila",
+    "options": ["pila", "vela", "linterna", "fósforo"],
+    "hint": "Da energía a juguetes y linternas",
+    "difficulty": "hard",
+    "points": 30
+  },
+  {
+    "question": "Tiene cuernos y no es toro, tiene silla y no es caballo, te lleva a todas partes, si sabes usar sus pedales. ¿Qué es?",
+    "answer": "bicicleta",
+    "options": ["bicicleta", "moto", "coche", "patineta"],
+    "hint": "Tiene dos ruedas",
+    "difficulty": "easy",
+    "points": 10
+  },
+  {
+    "question": "Me abrigo cuando hace calor y me desnudo cuando hace frío. ¿Qué soy?",
+    "answer": "arbol",
+    "options": ["arbol", "oso", "nieve", "helado"],
+    "hint": "Pierde sus hojas en otoño",
+    "difficulty": "medium",
+    "points": 20
+  },
+  {
+    "question": "Va de pared a pared, pero siempre está mojada. ¿Qué es?",
+    "answer": "lengua",
+    "options": ["lengua", "pintura", "toalla", "gotera"],
+    "hint": "Está en la boca",
+    "difficulty": "medium",
+    "points": 20
+  },
+  {
+    "question": "En el cielo salto y vuelo. Me encanta subir, flotar y lucir mi pelo. ¿Qué soy?",
+    "answer": "cometa",
+    "options": ["cometa", "globo", "avión", "nube"],
+    "hint": "Tiene un hilo para que no se escape",
+    "difficulty": "easy",
+    "points": 10
+  },
+  {
+    "question": "Dos hermanos sonrosados, juntos en silencio están; pero siempre necesitan separarse para hablar. ¿Qué son?",
+    "answer": "labios",
+    "options": ["labios", "ojos", "zapatos", "guantes"],
+    "hint": "Parte de la boca",
+    "difficulty": "hard",
+    "points": 30
+  }
+]

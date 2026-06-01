@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>🎮 AdivinApp — El juego de adivinanzas</title>
+  <meta name="description" content="Juego de adivinanzas en español. Adivina palabras, acumula puntos y personaliza tu personaje." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<!-- ── PANTALLA DE INICIO ─────────────────────── -->
+<div id="screen-login" class="screen active">
+  <div class="login-bg">
+    <div class="orb orb1"></div>
+    <div class="orb orb2"></div>
+    <div class="orb orb3"></div>
+  </div>
+  <div class="login-card glass">
+    <div class="logo-wrap">
+      <span class="logo-emoji">🧩</span>
+      <h1 class="logo-title">AdivinApp</h1>
+      <p class="logo-sub">El juego de adivinanzas más divertido</p>
+    </div>
+    <div class="form-group">
+      <label for="input-name">¿Cómo te llamas, aventurero?</label>
+      <input id="input-name" type="text" placeholder="Tu nombre aquí..." maxlength="20" autocomplete="off" />
+    </div>
+    <button id="btn-start" class="btn btn-primary btn-lg" onclick="startGame()">
+      <span>¡Empezar aventura!</span>
+      <span class="btn-icon">🚀</span>
+    </button>
+    <button class="btn btn-ghost" onclick="showLeaderboard()">🏆 Ver Ranking</button>
+  </div>
+</div>
+
+<!-- ── PANTALLA PRINCIPAL DEL JUEGO ──────────── -->
+<div id="screen-game" class="screen">
+
+  <!-- Header -->
+  <header class="game-header glass">
+    <div class="header-left">
+      <span class="logo-small">🧩 AdivinApp</span>
+    </div>
+    <div class="header-center">
+      <div class="score-badge">
+        <span class="score-label">Puntos</span>
+        <span id="display-score" class="score-value">0</span>
+      </div>
+    </div>
+    <div class="header-right">
+      <button class="btn-icon-only" onclick="openCustomize()" title="Personalizar personaje">🎨</button>
+      <button class="btn-icon-only" onclick="showLeaderboard()" title="Ranking">🏆</button>
+      <button class="btn-icon-only" onclick="logout()" title="Salir">🚪</button>
+    </div>
+  </header>
+
+  <main class="game-main">
+
+    <!-- Personaje + Info jugador -->
+    <aside class="player-panel glass">
+      <div class="player-name-tag" id="display-player-name">Jugador</div>
+      <div class="character-container">
+        <svg id="character-svg" viewBox="0 0 120 160" xmlns="http://www.w3.org/2000/svg">
+          <!-- Sombrero (layer debajo del cuerpo en algunos casos) -->
+          <g id="hat-layer"></g>
+          <!-- Cuerpo / camisa -->
+          <rect id="char-shirt" x="25" y="90" width="70" height="55" rx="12" fill="#6C63FF"/>
+          <!-- Cuello -->
+          <rect id="char-neck" x="47" y="82" width="26" height="18" rx="4" fill="#FFB347"/>
+          <!-- Cabeza -->
+          <ellipse id="char-head" cx="60" cy="65" rx="30" ry="28" fill="#FFB347"/>
+          <!-- Ojos -->
+          <g id="eyes-group">
+            <circle cx="50" cy="60" r="5" fill="white"/>
+            <circle cx="70" cy="60" r="5" fill="white"/>
+            <circle id="eye-left" cx="51" cy="61" r="3" fill="#1a1a2e"/>
+            <circle id="eye-right" cx="71" cy="61" r="3" fill="#1a1a2e"/>
+          </g>
+          <!-- Boca -->
+          <path id="char-mouth" d="M 50 75 Q 60 83 70 75" stroke="#1a1a2e" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+          <!-- Orejas -->
+          <ellipse cx="30" cy="65" rx="5" ry="7" fill="#FFB347" id="char-ear-l"/>
+          <ellipse cx="90" cy="65" rx="5" ry="7" fill="#FFB347" id="char-ear-r"/>
+          <!-- Brazos -->
+          <rect id="char-arm-l" x="5" y="92" width="22" height="12" rx="6" fill="#6C63FF" transform="rotate(-15, 16, 98)"/>
+          <rect id="char-arm-r" x="93" y="92" width="22" height="12" rx="6" fill="#6C63FF" transform="rotate(15, 104, 98)"/>
+          <!-- Manos -->
+          <circle cx="12" cy="107" r="7" fill="#FFB347"/>
+          <circle cx="108" cy="107" r="7" fill="#FFB347"/>
+          <!-- Piernas -->
+          <rect x="30" y="140" width="22" height="18" rx="6" fill="#2d2d54"/>
+          <rect x="68" y="140" width="22" height="18" rx="6" fill="#2d2d54"/>
+          <!-- Pies -->
+          <ellipse cx="41" cy="157" rx="13" ry="6" fill="#1a1a2e"/>
+          <ellipse cx="79" cy="157" rx="13" ry="6" fill="#1a1a2e"/>
+          <!-- Accesorio layer -->
+          <g id="accessory-layer"></g>
+        </svg>
+        <div class="character-shadow"></div>
+      </div>
+      <div class="player-stats">
+        <div class="stat-item">
+          <span class="stat-icon">🎯</span>
+          <span id="stat-correct">0</span>
+          <span class="stat-label">correctas</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-icon">🔥</span>
+          <span id="stat-streak">0</span>
+          <span class="stat-label">racha</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Zona de juego -->
+    <section class="game-zone">
+
+      <!-- Tarjeta de adivinanza -->
+      <div class="riddle-card glass" id="riddle-card">
+        <div class="riddle-header">
+          <span class="riddle-badge" id="riddle-difficulty-badge">🟢 Fácil</span>
+          <span class="riddle-points" id="riddle-points-badge">+10 pts</span>
+        </div>
+        <div class="riddle-question" id="riddle-question">
+          Cargando adivinanza...
+        </div>
+        <div class="hint-container" id="hint-container" style="display:none">
+          <div class="hint-box">
+            <span class="hint-icon">💡</span>
+            <span id="hint-text"></span>
+          </div>
+        </div>
+        <div class="answer-zone">
+          <div class="options-grid" id="options-grid">
+            <!-- Options will be injected here -->
+          </div>
+          <div class="action-row">
+            <button class="btn btn-hint" id="btn-hint" onclick="showHint()">
+              💡 Pista (-50% puntos)
+            </button>
+            <button class="btn btn-skip" onclick="loadNewRiddle()">
+              ⏭ Saltar
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Feedback card -->
+      <div class="feedback-card" id="feedback-card" style="display:none">
+        <div class="feedback-emoji" id="feedback-emoji">🎉</div>
+        <div class="feedback-title" id="feedback-title">¡Correcto!</div>
+        <div class="feedback-msg" id="feedback-msg"></div>
+        <div class="points-pop" id="points-pop"></div>
+        <button class="btn btn-primary btn-lg" onclick="nextRiddle()">
+          Siguiente adivinanza ➡️
+        </button>
+      </div>
+
+    </section>
+  </main>
+</div>
+
+<!-- ── MODAL: PERSONALIZAR PERSONAJE ─────────── -->
+<div id="modal-customize" class="modal-overlay" style="display:none" onclick="closeModalOutside(event,'modal-customize')">
+  <div class="modal-box glass">
+    <div class="modal-header">
+      <h2>🎨 Personaliza tu personaje</h2>
+      <button class="modal-close" onclick="closeCustomize()">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="customize-preview">
+        <svg id="preview-svg" viewBox="0 0 120 160" xmlns="http://www.w3.org/2000/svg">
+          <g id="preview-hat-layer"></g>
+          <rect id="prev-shirt" x="25" y="90" width="70" height="55" rx="12" fill="#6C63FF"/>
+          <rect id="prev-neck" x="47" y="82" width="26" height="18" rx="4" fill="#FFB347"/>
+          <ellipse id="prev-head" cx="60" cy="65" rx="30" ry="28" fill="#FFB347"/>
+          <circle cx="50" cy="60" r="5" fill="white"/>
+          <circle cx="70" cy="60" r="5" fill="white"/>
+          <circle cx="51" cy="61" r="3" fill="#1a1a2e"/>
+          <circle cx="71" cy="61" r="3" fill="#1a1a2e"/>
+          <path d="M 50 75 Q 60 83 70 75" stroke="#1a1a2e" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+          <ellipse cx="30" cy="65" rx="5" ry="7" fill="#FFB347" id="prev-ear-l"/>
+          <ellipse cx="90" cy="65" rx="5" ry="7" fill="#FFB347" id="prev-ear-r"/>
+          <rect id="prev-arm-l" x="5" y="92" width="22" height="12" rx="6" fill="#6C63FF" transform="rotate(-15, 16, 98)"/>
+          <rect id="prev-arm-r" x="93" y="92" width="22" height="12" rx="6" fill="#6C63FF" transform="rotate(15, 104, 98)"/>
+          <circle cx="12" cy="107" r="7" fill="#FFB347" id="prev-hand-l"/>
+          <circle cx="108" cy="107" r="7" fill="#FFB347" id="prev-hand-r"/>
+          <rect x="30" y="140" width="22" height="18" rx="6" fill="#2d2d54"/>
+          <rect x="68" y="140" width="22" height="18" rx="6" fill="#2d2d54"/>
+          <ellipse cx="41" cy="157" rx="13" ry="6" fill="#1a1a2e"/>
+          <ellipse cx="79" cy="157" rx="13" ry="6" fill="#1a1a2e"/>
+          <g id="preview-accessory-layer"></g>
+        </svg>
+      </div>
+      <div class="customize-options">
+        <!-- Color de piel -->
+        <div class="option-group">
+          <label>🎨 Color de piel</label>
+          <div class="color-grid" id="skin-colors">
+            <button class="color-btn" style="background:#FFB347" data-type="colors" data-val="#FFB347" data-price="0" onclick="handleItemClick(this)"></button>
+            <button class="color-btn" style="background:#F4C27F" data-type="colors" data-val="#F4C27F" data-price="0" onclick="handleItemClick(this)"></button>
+            <button class="color-btn" style="background:#C68642" data-type="colors" data-val="#C68642" data-price="30" onclick="handleItemClick(this)">🔒</button>
+            <button class="color-btn" style="background:#8D5524" data-type="colors" data-val="#8D5524" data-price="30" onclick="handleItemClick(this)">🔒</button>
+            <button class="color-btn" style="background:#FDDBB4" data-type="colors" data-val="#FDDBB4" data-price="30" onclick="handleItemClick(this)">🔒</button>
+            <button class="color-btn" style="background:#7EC8A4" data-type="colors" data-val="#7EC8A4" data-price="50" onclick="handleItemClick(this)">🔒</button>
+          </div>
+        </div>
+        <!-- Color de camisa -->
+        <div class="option-group">
+          <label>👕 Color de camisa</label>
+          <div class="color-grid" id="shirt-colors">
+            <button class="color-btn" style="background:#6C63FF" data-type="colors" data-val="#6C63FF" data-price="0" onclick="handleItemClick(this)"></button>
+            <button class="color-btn" style="background:#FF6B6B" data-type="colors" data-val="#FF6B6B" data-price="0" onclick="handleItemClick(this)"></button>
+            <button class="color-btn" style="background:#4ECDC4" data-type="colors" data-val="#4ECDC4" data-price="30" onclick="handleItemClick(this)">🔒</button>
+            <button class="color-btn" style="background:#FFE66D" data-type="colors" data-val="#FFE66D" data-price="30" onclick="handleItemClick(this)">🔒</button>
+            <button class="color-btn" style="background:#A29BFE" data-type="colors" data-val="#A29BFE" data-price="30" onclick="handleItemClick(this)">🔒</button>
+            <button class="color-btn" style="background:#FD79A8" data-type="colors" data-val="#FD79A8" data-price="50" onclick="handleItemClick(this)">🔒</button>
+          </div>
+        </div>
+        <!-- Sombrero -->
+        <div class="option-group">
+          <label>🎩 Sombrero</label>
+          <div class="option-grid">
+            <button class="opt-btn active" data-type="hats" data-val="none" data-price="0" onclick="handleItemClick(this)">Ninguno</button>
+            <button class="opt-btn" data-type="hats" data-val="wizard" data-price="100" onclick="handleItemClick(this)">🧙 Mago <span class="price-tag">100 pts</span></button>
+            <button class="opt-btn" data-type="hats" data-val="pirate" data-price="120" onclick="handleItemClick(this)">🏴‍☠️ Pirata <span class="price-tag">120 pts</span></button>
+            <button class="opt-btn" data-type="hats" data-val="crown" data-price="150" onclick="handleItemClick(this)">👑 Corona <span class="price-tag">150 pts</span></button>
+            <button class="opt-btn" data-type="hats" data-val="cowboy" data-price="100" onclick="handleItemClick(this)">🤠 Vaquero <span class="price-tag">100 pts</span></button>
+            <button class="opt-btn" data-type="hats" data-val="party" data-price="50" onclick="handleItemClick(this)">🎉 Fiesta <span class="price-tag">50 pts</span></button>
+          </div>
+        </div>
+        <!-- Accesorio -->
+        <div class="option-group">
+          <label>✨ Accesorio</label>
+          <div class="option-grid">
+            <button class="opt-btn active" data-type="accessories" data-val="none" data-price="0" onclick="handleItemClick(this)">Ninguno</button>
+            <button class="opt-btn" data-type="accessories" data-val="glasses" data-price="50" onclick="handleItemClick(this)">🕶 Gafas <span class="price-tag">50 pts</span></button>
+            <button class="opt-btn" data-type="accessories" data-val="scarf" data-price="60" onclick="handleItemClick(this)">🧣 Bufanda <span class="price-tag">60 pts</span></button>
+            <button class="opt-btn" data-type="accessories" data-val="mustache" data-price="70" onclick="handleItemClick(this)">🥸 Bigote <span class="price-tag">70 pts</span></button>
+            <button class="opt-btn" data-type="accessories" data-val="wings" data-price="100" onclick="handleItemClick(this)">🦋 Alas <span class="price-tag">100 pts</span></button>
+            <button class="opt-btn" data-type="accessories" data-val="mask" data-price="80" onclick="handleItemClick(this)">🎭 Máscara <span class="price-tag">80 pts</span></button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-primary btn-lg" onclick="saveCustomization()">💾 Guardar personaje</button>
+    </div>
+  </div>
+</div>
+
+<!-- ── MODAL: LEADERBOARD ──────────────────────── -->
+<div id="modal-leaderboard" class="modal-overlay" style="display:none" onclick="closeModalOutside(event,'modal-leaderboard')">
+  <div class="modal-box glass leaderboard-modal">
+    <div class="modal-header">
+      <h2>🏆 Tabla de Campeones</h2>
+      <button class="modal-close" onclick="closeLeaderboard()">✕</button>
+    </div>
+    <div class="modal-body">
+      <div id="leaderboard-list" class="leaderboard-list">
+        <div class="loading-spin">⏳ Cargando...</div>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-ghost" onclick="closeLeaderboard()">Cerrar</button>
+    </div>
+  </div>
+</div>
+
+<!-- ── CONFETTI CANVAS ──────────────────────────── -->
+<canvas id="confetti-canvas"></canvas>
+
+<!-- ── FLOATING POINTS ─────────────────────────── -->
+<div id="float-points" class="float-points" style="display:none"></div>
+
+<script src="app.js"></script>
+</body>
+</html>
